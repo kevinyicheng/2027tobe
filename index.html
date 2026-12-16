@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>生命靈數・流年計算機｜TO BE 2027</title>
+<meta name="description" content="輸入西元出生年月日，自動計算生命靈數、2026 流年與 2027 流年，並查看對應的事業、財運與操作重點。">
+<meta property="og:title" content="生命靈數・流年計算機｜TO BE 2027">
+<meta property="og:description" content="輸入出生年月日，算出你的生命靈數、2026 與 2027 流年命盤。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314355e'/%3E%3Ccircle cx='32' cy='20' r='7' fill='%23c9a24d'/%3E%3Ccircle cx='32' cy='44' r='7' fill='%23c9a24d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+--navy:#14355e; --navy2:#0e2a4c; --teal:#009a9a; --gold:#c9a24d; --gold2:#a9822f;
+--cream:#f7f1e3; --paper:#fffdf7; --sand:#efe4cd; --ink:#22304a; --muted:#6b7280;
+--brick:#b4552d; --line:#e3d7bd; --radius:20px;
+--shadow:0 18px 45px rgba(20,53,94,.14);
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+margin:0; color:var(--ink);
+font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+background:
+radial-gradient(900px 500px at 110% -10%, rgba(201,162,77,.20), transparent 60%),
+radial-gradient(700px 500px at -20% 20%, rgba(0,154,154,.12), transparent 60%),
+linear-gradient(180deg,#f9f3e6 0%, var(--cream) 40%, #f3ead6 100%);
+min-height:100vh;
+padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+}
+.frame{position:fixed; inset:10px; border:1.5px solid rgba(201,162,77,.55); border-radius:18px; pointer-events:none; z-index:5}
+.frame::after{content:""; position:absolute; inset:5px; border:1px solid rgba(201,162,77,.28); border-radius:14px}
+.wrap{max-width:880px; margin:0 auto; padding:34px 20px 70px; position:relative}
+/* ---------- header ---------- */
+header{position:relative; padding:18px 4px 8px; overflow:hidden}
+.toprow{display:flex; justify-content:space-between; align-items:center; gap:12px}
+.brand{font-size:13px; letter-spacing:.28em; color:var(--navy); font-weight:700}
+.brand small{display:block; letter-spacing:.42em; font-size:10px; color:var(--gold2); margin-top:3px; font-weight:700}
+.capsule{background:var(--navy); color:#fff; font-weight:900; letter-spacing:.14em; font-size:13px;
+padding:8px 16px; border-radius:999px; box-shadow:0 8px 20px rgba(20,53,94,.25)}
+.capsule i{color:var(--gold); font-style:normal}
+.colon-mark{position:absolute; right:-6px; top:52px; font-family:"Noto Serif TC",serif; font-weight:900;
+font-size:230px; line-height:.7; color:rgba(201,162,77,.16); pointer-events:none; user-select:none}
+.arcs{position:absolute; right:-120px; top:-150px; width:340px; height:340px; border-radius:50%;
+border:1.5px solid rgba(20,53,94,.14); box-shadow:0 0 0 34px rgba(20,53,94,.035), 0 0 0 72px rgba(20,53,94,.025);
+pointer-events:none}
+h1{font-family:"Noto Serif TC","Songti TC",serif; color:var(--navy); margin:34px 0 4px;
+font-size:clamp(40px,9vw,68px); letter-spacing:.06em; line-height:1.12; font-weight:900; position:relative}
+h1 .gold{color:var(--gold)}
+.tobe{font-family:"Noto Serif TC",serif; font-size:clamp(21px,5vw,30px); color:var(--navy); letter-spacing:.34em; font-weight:700; margin-top:10px}
+.tobe b{color:var(--gold2); font-weight:900}
+.tobe .yr{letter-spacing:.1em; color:var(--brick); font-weight:900}
+.subtitle{margin:16px 0 0; color:#4c5a72; font-size:16px; line-height:1.8; max-width:560px; position:relative}
+/* ---------- input card ---------- */
+.card{background:var(--paper); border:1px solid var(--line); border-radius:var(--radius);
+box-shadow:var(--shadow); padding:26px 24px; margin-top:28px; position:relative}
+.card h2{margin:0 0 6px; font-size:19px; color:var(--navy); letter-spacing:.08em}
+.card .hint{margin:0 0 20px; color:var(--muted); font-size:14px; line-height:1.7}
+.date-row{display:flex; align-items:flex-end; gap:10px; flex-wrap:wrap}
+.field{flex:1 1 90px}
+.field.year{flex:1.6 1 130px}
+.field label{display:block; font-size:12px; font-weight:700; letter-spacing:.3em; color:var(--gold2); margin-bottom:8px}
+.field input{
+width:100%; font:inherit; font-size:26px; font-weight:900; text-align:center; color:var(--navy);
+padding:14px 6px; border:1.5px solid var(--line); border-radius:14px; background:#fff;
+outline:none; transition:border-color.15s, box-shadow.15s; letter-spacing:.12em;
+}
+.field input::placeholder{color:#cdbd97; font-weight:500}
+.field input:focus{border-color:var(--teal); box-shadow:0 0 0 4px rgba(0,154,154,.14)}
+.sep{font-size:24px; font-weight:900; color:var(--gold); padding-bottom:16px}
+.error{display:none; margin-top:14px; color:#a63a1f; background:#fdf0ea; border:1px solid #f2c9b8;
+border-radius:12px; padding:11px 14px; font-size:14px; font-weight:700}
+.error.show{display:block}
+.calc-btn{
+margin-top:22px; width:100%; border:0; cursor:pointer; font:inherit;
+background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%); color:#fff;
+font-size:18px; font-weight:900; letter-spacing:.34em; text-indent:.34em;
+padding:17px 10px; border-radius:14px; box-shadow:0 14px 28px rgba(20,53,94,.28);
+transition:transform.12s, box-shadow.12s;
+}
+.calc-btn:hover{transform:translateY(-1px); box-shadow:0 18px 34px rgba(20,53,94,.32)}
+.calc-btn:active{transform:translateY(1px)}
+.calc-btn .dot{color:var(--gold)}
+.privacy{margin:14px 2px 0; font-size:12.5px; color:var(--muted); text-align:center}
+/* ---------- result ---------- */
+#result{display:none}
+#result.show{display:block; animation:rise.5s ease both}
+@keyframes rise{from{opacity:0; transform:translateY(14px)} to{opacity:1; transform:none}}
+.result-head{margin:38px 2px 0; display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
+.result-head h2{font-family:"Noto Serif TC",serif; color:var(--navy); font-size:27px; margin:0; letter-spacing:.06em}
+.result-head span{color:var(--muted); font-size:14px}
+.num-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:18px}
+.num-card{
+background:var(--paper); border:1.5px solid var(--line); border-radius:var(--radius);
+padding:22px 14px 18px; text-align:center; min-width:0; position:relative; box-shadow:0 10px 26px rgba(20,53,94,.08);
+}
+button.num-card{font:inherit; cursor:pointer; transition:transform.12s, border-color.12s, box-shadow.12s; width:100%}
+button.num-card:hover{transform:translateY(-2px)}
+.num-card .tag{font-size:12px; font-weight:900; letter-spacing:.32em; text-indent:.32em; color:var(--gold2)}
+.num-card .big{font-family:"Noto Serif TC",serif; font-size:76px; line-height:1.05; font-weight:900; color:var(--navy); margin:6px 0 2px}
+.num-card .name{font-weight:900; color:var(--ink); font-size:15.5px; line-height:1.5; min-height:46px;
+display:flex; align-items:center; justify-content:center; padding:0 4px}
+.num-card .formula{margin-top:10px; padding-top:11px; border-top:1px dashed var(--line);
+font-size:12.5px; color:var(--muted); line-height:1.75; word-break:break-all}
+.num-card .formula b{color:var(--navy)}
+.num-card.life{background:linear-gradient(170deg,#173d6b, var(--navy2)); border-color:var(--navy2)}
+.num-card.life .tag{color:var(--gold)}
+.num-card.life .big{color:#fff; text-shadow:3px 3px 0 rgba(201,162,77,.45)}
+.num-card.life .name{color:#e9eef7}
+.num-card.life .formula{color:#b9c6da; border-top-color:rgba(255,255,255,.22)}
+.num-card.life .formula b{color:#fff}
+.num-card.active{border-color:var(--teal); box-shadow:0 0 0 3px rgba(0,154,154,.22), 0 14px 30px rgba(20,53,94,.14)}
+.num-card.active::after{content:"命盤顯示中"; position:absolute; top:-11px; left:50%; transform:translateX(-50%);
+background:var(--teal); color:#fff; font-size:11px; font-weight:900; letter-spacing:.18em; text-indent:.18em;
+padding:4px 12px; border-radius:999px; white-space:nowrap}
+.num-card .tap{font-size:11.5px; color:var(--teal); font-weight:700; margin-top:8px}
+.num-card.active .tap{visibility:hidden}
+/* cycle */
+.cycle{background:var(--paper); border:1px solid var(--line); border-radius:var(--radius);
+box-shadow:0 10px 26px rgba(20,53,94,.08); padding:20px 20px 16px; margin-top:16px}
+.cycle h3{margin:0 0 4px; font-size:15px; color:var(--navy); letter-spacing:.14em}
+.cycle p{margin:0 0 16px; font-size:13px; color:var(--muted); line-height:1.7}
+.dots{display:flex; justify-content:space-between; gap:4px}
+.dot-cell{flex:1; text-align:center}
+.dot-cell .d{
+width:min(52px,100%); aspect-ratio:1; margin:0 auto; border-radius:50%;
+display:flex; align-items:center; justify-content:center;
+font-family:"Noto Serif TC",serif; font-weight:900; font-size:19px;
+color:#9a8a63; background:#f4ecd9; border:1.5px solid var(--line); position:relative;
+}
+.dot-cell .lab{font-size:10.5px; color:var(--muted); margin-top:6px; font-weight:700; letter-spacing:.06em; min-height:14px}
+.dot-cell.y2026 .d{background:#fff; color:var(--teal); border-color:var(--teal); box-shadow:0 0 0 3px rgba(0,154,154,.16)}
+.dot-cell.y2026 .lab{color:var(--teal)}
+.dot-cell.y2027 .d{background:var(--navy); color:#fff; border-color:var(--navy); box-shadow:0 0 0 3px rgba(201,162,77,.4)}
+.dot-cell.y2027 .lab{color:var(--navy)}
+/* tabs */
+.tabs{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:26px}
+.tab{font:inherit; cursor:pointer; border:1.5px solid var(--line); background:rgba(255,253,247,.65);
+border-radius:14px; padding:14px 8px; font-weight:900; font-size:16px; color:var(--muted); letter-spacing:.06em;
+transition:all.15s}
+.tab small{display:block; font-size:12px; font-weight:700; margin-top:3px; letter-spacing:.1em}
+.tab.active{background:var(--navy); border-color:var(--navy); color:#fff; box-shadow:0 12px 26px rgba(20,53,94,.28)}
+.tab.active small{color:var(--gold)}
+/* detail */
+.detail{background:var(--paper); border:1px solid var(--line); border-radius:24px; box-shadow:var(--shadow);
+margin-top:16px; overflow:hidden}
+.detail-hero{position:relative; padding:34px 30px 26px; overflow:hidden;
+background:linear-gradient(150deg,#173d6b 0%, var(--navy2) 70%)}
+.detail-hero .ghost{position:absolute; right:6px; top:-38px; font-family:"Noto Serif TC",serif;
+font-size:190px; font-weight:900; color:rgba(255,255,255,.08); line-height:1; pointer-events:none}
+.detail-hero .kicker{color:var(--gold); font-size:12.5px; font-weight:900; letter-spacing:.4em}
+.detail-hero h3{margin:10px 0 0; color:#fff; font-family:"Noto Serif TC",serif;
+font-size:clamp(26px,6vw,38px); letter-spacing:.04em; line-height:1.3; position:relative}
+.detail-hero .intro{margin:16px 0 0; color:#d7e0ef; line-height:1.95; font-size:15.5px; position:relative; max-width:680px}
+.detail-body{padding:8px 30px 30px}
+.section{margin-top:28px}
+.section-head{display:flex; align-items:center; gap:12px; margin-bottom:14px}
+.section-head .no{width:34px; height:34px; border-radius:50%; flex:none;
+display:flex; align-items:center; justify-content:center;
+font-family:"Noto Serif TC",serif; font-weight:900; font-size:16px; color:#fff; background:var(--teal)}
+.section:nth-child(2) .no{background:var(--gold2)}
+.section:nth-child(3) .no{background:var(--brick)}
+.section-head h4{margin:0; font-size:19px; color:var(--navy); letter-spacing:.16em}
+.section-head::after{content:""; flex:1; height:1px; background:var(--line)}
+.item{display:flex; gap:12px; padding:13px 2px; border-bottom:1px dashed #eadfc6; line-height:1.9; font-size:15.5px}
+.item:last-child{border-bottom:0}
+.item .bullet{flex:none; width:8px; height:8px; border-radius:50%; background:var(--gold); margin-top:11px}
+.item.warn .bullet{background:var(--brick)}
+.item p{margin:0}
+.item strong{color:var(--navy)}
+.actions-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+.action-box{border-radius:16px; padding:18px 18px 14px; line-height:1.9; font-size:15px}
+.action-box.up{background:#eef7f5; border:1px solid #bfe3dd}
+.action-box.down{background:#fdf1ea; border:1px solid #f0cfbc}
+.action-box .at{font-weight:900; letter-spacing:.2em; font-size:13px; margin-bottom:8px}
+.action-box.up .at{color:#007a7a}
+.action-box.down .at{color:#a34a24}
+.action-box p{margin:0}
+/* share */
+.share-row{display:grid; grid-template-columns:1fr; gap:10px; margin-top:22px}
+.share-btn{font:inherit; cursor:pointer; border:1.5px solid var(--navy); background:transparent; color:var(--navy);
+font-weight:900; font-size:14.5px; letter-spacing:.08em; padding:14px 6px; border-radius:14px; transition:all.15s}
+.share-btn:hover{background:var(--navy); color:#fff}
+.toast{position:fixed; left:50%; bottom:34px; transform:translate(-50%,20px); z-index:20;
+background:var(--navy2); color:#fff; font-weight:700; font-size:14.5px; padding:13px 22px; border-radius:999px;
+box-shadow:0 16px 36px rgba(14,42,76,.4); opacity:0; pointer-events:none; transition:all.25s; max-width:90vw; text-align:center}
+.toast.show{opacity:1; transform:translate(-50%,0)}
+footer{margin-top:44px; text-align:center; color:var(--muted); font-size:12.5px; line-height:1.9; padding:0 8px}
+footer .fin{font-family:"Noto Serif TC",serif; color:var(--navy); font-size:15px; letter-spacing:.3em; font-weight:700; margin-bottom:8px}
+footer .fin b{color:var(--gold2)}
+@media (max-width:640px){
+.wrap{padding:24px 16px 60px}
+.frame{inset:6px}
+.card{padding:22px 18px}
+.num-grid{gap:9px}
+.num-card{padding:18px 8px 14px; border-radius:16px}
+.num-card .big{font-size:54px}
+.num-card .name{font-size:13px; min-height:40px}
+.num-card .formula{font-size:11px}
+.num-card .tag{font-size:10.5px; letter-spacing:.18em; text-indent:.18em}
+.detail-hero{padding:28px 20px 22px}
+.detail-body{padding:4px 20px 24px}
+.actions-grid{grid-template-columns:1fr}
+.share-row{grid-template-columns:1fr; gap:8px}
+.share-btn{font-size:13px; padding:13px 2px}
+.dot-cell .d{font-size:15px}
+.field input{font-size:22px; padding:12px 4px}
+.date-row{flex-wrap:nowrap; gap:6px}
+.field{flex:1 1 62px; min-width:0}
+.field.year{flex:1.55 1 96px}
+.sep{font-size:20px; padding-bottom:14px}
+}
+@media print{
+.frame,.calc-btn,.share-row,.tabs,.privacy{display:none!important}
+body{background:#fff}
+.card,.detail,.cycle,.num-card{box-shadow:none}
+}
+</style>
+</head>
+<body>
+<div class="frame" aria-hidden="true"></div>
+<div class="wrap">
+<header>
+<div class="arcs" aria-hidden="true"></div>
+<div class="colon-mark" aria-hidden="true">:</div>
+<div class="toprow">
+<div class="brand">中銘通訊處<small>TC813</small></div>
+<div class="capsule">TO BE <i>:</i> 2027</div>
+</div>
+<h1>生命靈數<span class="gold">・</span><br>流年計算機</h1>
+<div class="tobe">今年，我要 <b>TO BE</b> <span class="yr">:</span></div>
+<p class="subtitle">輸入你的西元出生年月日，一次算出生命靈數、2026 流年與 2027 流年，並查看對應年份的事業運勢、財運走勢與操作重點。</p>
+</header>
+
+<section class="card" aria-label="輸入出生年月日">
+<h2>你的出生年月日</h2>
+<p class="hint">請填西元年，例如 1990 年 5 月 20 日。所有計算都在你的裝置上完成，不會上傳或保存。</p>
+<div class="date-row">
+<div class="field year">
+<label for="inYear">西元年</label>
+<input id="inYear" inputmode="numeric" autocomplete="bday-year" placeholder="1990" maxlength="4">
+</div>
+<div class="sep">/</div>
+<div class="field">
+<label for="inMonth">月</label>
+<input id="inMonth" inputmode="numeric" autocomplete="bday-month" placeholder="05" maxlength="2">
+</div>
+<div class="sep">/</div>
+<div class="field">
+<label for="inDay">日</label>
+<input id="inDay" inputmode="numeric" autocomplete="bday-day" placeholder="20" maxlength="2">
+</div>
+</div>
+<div class="error" id="error" role="alert"></div>
+<button class="calc-btn" id="calcBtn" type="button">開始計算 <span class="dot">:</span></button>
+<p class="privacy">計算方式：出生年月日所有數字相加，雙位數再相加，直到成為 1–9 的個位數。</p>
+</section>
+
+<section id="result" aria-live="polite">
+<div class="result-head">
+<h2>你的數字</h2>
+<span id="birthLabel"></span>
+</div>
+<div class="num-grid">
+<div class="num-card life">
+<div class="tag">生命靈數</div>
+<div class="big" id="lifeNum">–</div>
+<div class="name">陪你一輩子的<br>核心數字</div>
+<div class="formula" id="lifeFormula"></div>
+</div>
+<button class="num-card" id="card2026" type="button" aria-label="查看 2026 流年命盤">
+<div class="tag">2026 流年</div>
+<div class="big" id="num2026">–</div>
+<div class="name" id="name2026"></div>
+<div class="formula" id="formula2026"></div>
+<div class="tap">點我看命盤 ↓</div>
+</button>
+<button class="num-card" id="card2027" type="button" aria-label="查看 2027 流年命盤">
+<div class="tag">2027 流年</div>
+<div class="big" id="num2027">–</div>
+<div class="name" id="name2027"></div>
+<div class="formula" id="formula2027"></div>
+<div class="tap">點我看命盤 ↓</div>
+</button>
+</div>
+
+<div class="cycle">
+<h3>九年循環，你走到哪一年？</h3>
+<p>流年以九年為一個循環：1 開創、2 合作、3 曝光、4 築底、5 變動、6 責任、7 內省、8 豐收、9 收尾，然後重新開始。</p>
+<div class="dots" id="cycleDots"></div>
+</div>
+
+<div class="tabs" role="tablist" aria-label="選擇流年命盤">
+<button class="tab" id="tab2026" type="button" role="tab">2026 流年命盤<small id="tabName2026"></small></button>
+<button class="tab" id="tab2027" type="button" role="tab">2027 流年命盤<small id="tabName2027"></small></button>
+</div>
+
+<article class="detail" id="detail"></article>
+
+<div class="share-row">
+<button class="share-btn" id="copyBtn" type="button">複製結果摘要</button>
+</div>
+</section>
+
+<footer>
+<div class="fin">TO BE <b>:</b> 2027</div>
+<div>中銘通訊處 TC813 ・ 年度策劃會議</div>
+<div>本頁內容僅供自我探索與年度規劃參考，不構成投資、財務或生涯決策建議；重要決定仍請依實際情況評估。</div>
+</footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const DATA = {
+1:{title:"開創播種、獨立開局年",
+intro:"流年 1 是九年循環的全新起點，事業與財運屬於「主動開疆闢土、從零到一」的年份。這一年適合啟動新計畫、轉換跑道或建立主導權，靠自己摸索並打下的方向，會直接奠定接下來九年的格局。",
+career:[
+["新局與主導權浮現","容易遇到轉職、創業、接手新業務、自立門戶或開拓新市場的機會，適合主動出擊而不是被動等待。"],
+["個人定位與獨立性變強","單打獨鬥或由自己帶頭衝的效率最高，適合重新定義專業形象、拉高自主權並設定長遠目標。"],
+["核心隱憂：過於急躁與孤軍奮戰","太想立刻看到成績而忽略前期評估，或是太固執己見、聽不進團隊與前輩的提醒，容易多走冤枉路。"]],
+money:[
+["進財模式","屬於「開源起點期」，容易開發出新的收入管道、新客群或新獎金結構，但初期多半仍在投入與摸索階段，未必立刻大豐收。"],
+["漏財模式","開銷集中在「前期投資與啟動成本」，例如創業資金、生財工具、專業進修、品牌建立或個人形象升級。"],
+["投資心態","企圖心與冒險意願偏高，敢於嘗試新領域或新標的，但需留意過度自信導致一開始就投入太重。"]],
+actions:[
+["順勢放大","鎖定一個最核心的新目標果斷起步，把時間與資金集中在能打開長期局面的第一步。"],
+["避開踩坑","啟動資金務必分批投入並預留安全邊際；獨立決策之餘，仍要保留客觀諮詢的管道，避免盲目硬衝。"]]},
+2:{title:"合作醞釀、細節磨合年",
+intro:"承接流年 1 的開局衝刺，流年 2 在事業與財運上進入「放慢腳步、靠合作與耐心積累」的年份。這一年不適合硬碰硬求突破，而是透過資源整合、關係維繫與細節修補來拉高勝率。",
+career:[
+["貴人與夥伴運提升","單打獨鬥容易遇到阻力，反而是團隊協作、跨部門配合、策略聯盟或找對互補夥伴時，進展會順暢許多。"],
+["幕後耕耘與調整","適合優化前一年啟動的計畫、補足細節、建立客戶信任與口碑，許多表面看似停滯的進度，其實正在檯面下累積能量。"],
+["核心隱憂：優柔寡斷與過度遷就","容易因為太在意他人看法、害怕衝突而拖延決策，或在合作中界線不清，委屈自己承擔過多責任。"]],
+money:[
+["進財模式","偏向「合作生財與細水長流」，收入多來自穩定客源續約、合夥分潤、主管提拔或親友夥伴引薦，整體走勢平穩漸進。"],
+["漏財模式","容易因人情壓力、幫熟人作保、借貸或不好意思拒絕而產生非計畫性開銷，也常在情緒敏感時出現療癒型消費。"],
+["投資心態","偏保守觀望，適合定期定額與穩健配置，但容易受旁人意見左右而猶豫錯失時機，或跟著熟人買進自己沒研究透的標的。"]],
+actions:[
+["順勢放大","善用傾聽與協調能力建立長期盟友，把合作條件、分潤比例與權責界線白紙黑字談清楚。"],
+["避開踩坑","切忌因人情買單或倉促合資；遇到重大財務與合作決定先給自己冷靜期，不要被催促或情緒牽著走。"]]},
+3:{title:"曝光擴張、人脈變現年",
+intro:"流年 3 在事業與財運上屬於「曝光擴張、靠表達與人脈變現」的年份。相較於流年 2 的低調醞釀，外部節奏會明顯活絡起來，機會變多、現金流動加快，同時也是最考驗專注力與守財紀律的一年。",
+career:[
+["舞台與曝光度變高","特別利於被看見，舉凡業務開發、簡報提案、經營自媒體、建立個人品牌、演講或對外溝通，都比平時更容易獲得正面回饋。"],
+["人脈與跨界帶來新機會","貴人運與合作機會多半來自聚會、老客戶轉介紹、跨領域交流或日常互動，保持開放心態、多出去走動常有意外收穫。"],
+["點子爆發利於試水溫","創意與行動力強，適合測試新服務、開展副業或優化產品包裝與呈現方式。"],
+["核心隱憂：戰線過長與失言風險","容易同時開啟太多新計畫卻缺乏收尾耐心，導致雷聲大雨點小；在氣氛熱絡時也容易承諾過滿或說話太直，埋下後續溝通成本。"]],
+money:[
+["進財模式","偏向「動中求財」，靠口才、業務獎金、創意作品、顧問諮詢或人脈牽線帶來的收入特別有感，也較容易出現短期合作或額外獎金。"],
+["漏財模式","最容易「花得開心、存得少」，開銷多集中在社交應酬、旅遊、質感升級、興趣裝備或進修課程等為體驗買單的項目。"],
+["投資心態","情緒偏樂觀、喜歡新鮮題材，投資時容易受市場熱度或朋友推薦影響而追高，或缺乏耐心頻繁進出。"]],
+actions:[
+["順勢放大","主動爭取曝光與對外連結，把握業績或副業高峰期拉高收入上限，把核心成果清楚說出來、展示出來。"],
+["避開踩坑","收入一入帳就先定額轉存或做長期配置，只拿剩下的當社交與享樂預算；新嘗試先設好停損與驗收點，簽約與口頭承諾前留一天冷靜期。"]]},
+4:{title:"築底建構、紀律守成年",
+intro:"流年 4 在事業與財運上屬於「收斂打底、建立系統與複利基礎」的年份。這一年不太會有天上掉下來的好運或捷徑，但每一分踏實建立的制度、專業門檻與資產結構，都會決定未來豐收期能撐起多大的成果。",
+career:[
+["建立系統與深耕基本功","適合優化工作流程、建立 SOP、考取關鍵證照、整理專案架構或重新調整團隊分工。"],
+["去蕪存菁與務實落地","把流年 3 累積下來的人脈與點子做篩選，汰除華而不實的部分，留下真正具長期價值的核心業務並紮實執行。"],
+["核心隱憂：節奏緩慢與過度緊繃","常覺得瑣事多、推進慢、被規範綁住而心浮氣躁，或因凡事親力親為、過度執著細節而累積慢性疲勞。"]],
+money:[
+["進財模式","偏向「正財穩健與勞有所得」，收入與投入的時間、專業深度成正比，較少意外偏財，但底氣會越打越穩。"],
+["漏財模式","容易出現「必要型或修繕型大額支出」，例如房屋裝修、設備汰換、健康保養、保險稅務規劃，或替過去遺留的漏洞買單。"],
+["投資心態","適合檢視財務結構、建立長期紀律型資產配置；流年 4 走捷徑或碰高風險、求快錢的投機機會，特別容易付出額外代價。"]],
+actions:[
+["順勢放大","挑出兩到三件能產生長期複利的事制度化執行，改用季度或年度視角衡量進度，善用工具或自動化減少重複消耗。"],
+["避開踩坑","不要因短期看不到爆發回報就心急放棄或鋌而走險；區分核心原則與枝微末節，別讓完美主義卡住推進節奏。"]]},
+5:{title:"變動突破、跨界轉型年",
+intro:"經過流年 4 的沉潛打底，流年 5 在事業與財運上進入「變動加速、打破框架」的轉折年。市場變化、職務調整、異地發展或新趨勢會接踵而來，是彈性越大、收穫越大的年份。",
+career:[
+["轉型與突破契機多","容易面臨換工作、調動、出差、拓展外地或線上市場、導入新工具與新商業模式等明顯變化。"],
+["自由度與彈性提升","原有框架開始鬆動，適合擺脫低效束縛、嘗試多元收入組合，展現臨場應變與跨界整合能力。"],
+["核心隱憂：三分鐘熱度與過度冒進","容易因為追求新鮮感或覺得現狀無聊而衝動離職、頻繁切換跑道，導致原本辛苦累積的基礎白白流失。"]],
+money:[
+["進財模式","屬於「波動加劇、機會財增加」，靠趨勢紅利、跨界專案、短期波段或異地資源，容易出現令人驚喜的進帳。"],
+["漏財模式","現金流起伏大，開銷常落在旅行移動、臨時起意的消費、嘗鮮體驗，或因突發狀況與計畫趕不上變化而產生的額外支出。"],
+["投資心態","風險承受度提高，容易偏好高波動標的或短線操作，抓對趨勢獲利很快，但若沒設好停損與風控，獲利也容易快速回吐。"]],
+actions:[
+["順勢放大","主動擁抱變化而非被動挨打，把流年 4 建立的底氣拿來測試新市場或升級商業模式，保留一定現金彈性以抓緊突發機會。"],
+["避開踩坑","重大變動前務必準備備案與緊急預備金，避免意氣用事裸辭，也不要把核心資產全押在高波動投機項目上。"]]},
+6:{title:"責任承擔、深耕關係年",
+intro:"經過流年 5 的奔波變動，流年 6 的事業與財運重心轉向「承擔責任、服務價值與長期承諾」。這一年往往與團隊管理、客戶深耕、家庭財務或長遠資產規劃緊密相關，越願意穩健扛責，回報越扎實。",
+career:[
+["管理責任意識提升","容易晉升主管、帶領團隊、接手關鍵客戶或扛下組織重任，職場角色從個人衝刺轉向照顧全局與維繫運作。"],
+["服務與口碑變現","與人際信任、家庭需求、顧問諮詢、教育培訓、生活美學或健康照護相關的領域，特別容易建立高黏著度與長期回購。"],
+["核心隱憂：過度承擔與邊界模糊","容易因為責任感太重、想把每個人都照顧好而攬下不屬於自己的工作，最後把自己壓垮，或因過度干預團隊細節引起反彈。"]],
+money:[
+["進財模式","屬於「責任財與口碑財」，透過穩定經營老客戶、團隊業績分潤、提升服務單價或簽訂長期合約，帶來踏實且具延續性的現金流。"],
+["漏財模式","支出多集中在家庭、伴侶、長輩、子女、居住環境升級（如買房、裝潢、添購家電）或照顧他人的責任性開銷。"],
+["投資心態","重視安全感與家庭保障，適合進行中長期穩健配置、房地產評估、保險缺口檢視與稅務傳承規劃。"]],
+actions:[
+["順勢放大","專注深化現有客戶與團隊的信任度，把「可靠、值得託付」打造成核心競爭力，同步做好家庭與事業的長遠財務布局。"],
+["避開踩坑","學會適度授權與設立界線，不要把別人的課題全背在自己身上，對親友或團隊的財務支援也要量力而為。"]]},
+7:{title:"內省沉澱、專業升級年",
+intro:"流年 7 是九年循環中的「中場盤點與深度修煉年」。事業與財運節奏會明顯放慢，外在盲目衝刺的回報率不如往年，反而是把時間投資在專業深化、研究策略與重新校準方向，回報最高的一年。",
+career:[
+["專業門檻與洞察力躍升","適合進修高階專業、研究產業底層邏輯、整理知識體系、優化產品深度或進行策略複盤。"],
+["重質不重量","不再適合拼人海戰術或大量無效社交，反而是憑藉稀缺專業、精準分析與獨立觀點，贏得高價值客戶或關鍵決策權。"],
+["核心隱憂：過度抽離與內耗懷疑","容易對現狀產生倦怠、看透許多表面問題卻遲遲不行動，或因太想獨處而切斷重要人脈，錯失合作支援。"]],
+money:[
+["進財模式","屬於「智慧財與低調進帳」，收入未必呈現戲劇性爆發，但靠顧問費、專業技術、版稅、長期投資複利或精準避險，能守住高含金量收益。"],
+["漏財模式","整體物慾較低，較大筆支出多半用於進修學習、研究工具、身心調養或獨處旅行；少數情況會因對帳務疏於管理或過度悲觀而錯過調整時機。"],
+["投資心態","分析力與懷疑精神強，特別適合靜下心研究基本面、商業模式與風險控管，能避開許多市場泡沫與盲從陷阱。"]],
+actions:[
+["順勢放大","刻意保留思考與復盤空間，針對明年流年 8 的豐收期，提前打磨最具護城河的專業武器與商業策略。"],
+["避開踩坑","不要因為外在進度變慢就陷入焦慮或自我否定，更別在情緒低迷時倉促放棄多年根基；保持與少數核心夥伴的穩定聯繫。"]]},
+8:{title:"豐收掌控、資源放大年",
+intro:"流年 8 是九年循環中事業與財運能量最強的「成果顯現與資源掌控年」。前面七年累積的信用、專業、人脈與系統，會在今年集中放大檢驗，是一年最有機會見到大格局、大業績與實質財富躍升的關鍵年份。",
+career:[
+["權力、規模與成果顯現","容易迎來業績新高、升遷掌權、公司擴編、談成大筆合約、拿下重要標案或品牌影響力大幅提升。"],
+["資源整合與槓桿放大","適合運用團隊、資本、制度與商業談判來放大產出，考驗的是宏觀決策力與駕馭大局的格局。"],
+["核心隱憂：過度執著成敗與剛愎自用","容易把自我價值完全綁在金錢與權力上，面臨高壓競爭時變得過於強勢、缺乏同理心，或在利益分配上引發紛爭。"]],
+money:[
+["進財模式","屬於「大進大出、格局放大」，正財與投資收益皆有明顯放大空間，特別利於談判議價、高單價交易、商業擴張與資產增值。"],
+["漏財模式","資金進出規模變大，開銷集中在擴張成本、團隊人事、稅務法務、高階社交與象徵地位的消費；若過度自信亂開槓桿，虧損也會等比例放大。"],
+["投資心態","企圖心強、敢下重注，對金錢流動敏銳，但成敗關鍵在於紀律與風控界線，必須兼顧法規、合約細節與現金流安全。"]],
+actions:[
+["順勢放大","大方承接高價值機會與領導角色，善用槓桿與制度放大成果，談判時清楚捍衛應得回報，同時做好資產配置把帳面獲利落袋為安。"],
+["避開踩坑","切忌因一時順利而膨脹、忽略合約細節或過度舉債擴張；流年 8 放大的是真實累積，投機取巧或信用瑕疵也會在這一年被加倍反噬。"]]},
+9:{title:"總結收尾、斷捨離轉化年",
+intro:"流年 9 是九年循環的最後一年，事業與財運屬於「收尾清算、釋放舊包袱、為下個循環騰出空間」的年份。這一年重點不在開創新戰場，而在把該結的帳結清、該放手的人事物優雅退場。",
+career:[
+["階段性圓滿與收割","適合將進行多年的專案收尾、結案、交接，或把累積的經驗整理成作品、方法論與傳承，往往會收穫名聲、口碑或階段性肯定。"],
+["汰弱留強與自然退場","不再適合自己的合作關係、耗損能量的業務線或過時的商業模式，會在今年自然浮現結束訊號，順勢清理反而能大幅減輕負擔。"],
+["核心隱憂：捨不得放手與提前搶跑","過度執著已經沒有成長性的舊專案會拖累整體效率；反之，在循環還沒收尾前就貿然投入全新大計畫，也容易因舊問題未清而反覆卡關。"]],
+money:[
+["進財模式","偏向「尾款回收、歷史結算與口碑回饋」，過去累積的案子、長期投資、分紅或人情善緣容易在今年陸續結算回收。"],
+["漏財模式","常見於「清理舊帳與人情回饋」，例如清償債務、結束虧損業務的善後成本、處理遺留的稅務或合約問題，以及公益捐贈、回饋親友等支出。"],
+["投資心態","適合全面檢視投資組合，果斷汰換長期表現不佳或邏輯已變的標的，提高現金比例與資產流動性，為下一個流年 1 的新局預留彈藥。"]],
+actions:[
+["順勢放大","盤點過去九年的成敗經驗，果斷斷捨離耗損精力與現金流的項目，做好交接、收帳與資源回收，並以更寬廣的格局累積長期口碑。"],
+["避開踩坑","不要在流年 9 倉促簽下綁定多年的新重責合約，也不要把情緒糾結在已經結束的損失上；把空間清乾淨，才能在下一個流年 1 輕裝上陣。"]]}
+};
+
+const $ = id => document.getElementById(id);
+const pad2 = n => String(n).padStart(2,"0");
+let state = null; // {y,m,d,life,n2026,n2027}
+let activeYear = 2027; // 預設先看 2027
+
+function digitsOf(str){ return str.split("").map(Number);}
+function sum(arr){ return arr.reduce((a,b)=>a+b,0);}
+// 回傳 {value, chain:[每一步的總和]}，例如 38 -> 11 -> 2
+function reduceChain(total){
+const chain=[total];
+let v=total;
+while(v>9){ v=sum(digitsOf(String(v))); chain.push(v);}
+return {value:v, chain};
+}
+function formulaText(digits){
+const total=sum(digits);
+const {chain}=reduceChain(total);
+let s=digits.join("+")+" = <b>"+chain[0]+"</b>";
+for(let i=1;i<chain.length;i++) s+=" → <b>"+chain[i]+"</b>";
+return s;
+}
+function personalYear(year,m,d){
+const digits=[...digitsOf(String(year)),...digitsOf(pad2(m)),...digitsOf(pad2(d))];
+return {value:reduceChain(sum(digits)).value, digits};
+}
+
+function showError(msg){
+const e=$("error"); e.textContent=msg; e.classList.add("show");
+}
+function clearError(){ $("error").classList.remove("show");}
+
+function calculate(scroll=true){
+clearError();
+const yRaw=$("inYear").value.trim(), mRaw=$("inMonth").value.trim(), dRaw=$("inDay").value.trim();
+if(!/^\d{4}$/.test(yRaw)||!/^\d{1,2}$/.test(mRaw)||!/^\d{1,2}$/.test(dRaw)){
+showError("請完整填寫西元年（4 位數）、月、日，例如 1990 / 05 / 20。"); return false;
+}
+const y=+yRaw, m=+mRaw, d=+dRaw;
+const now=new Date();
+if(y<1900||y>now.getFullYear()){ showError("西元年請填 1900 到 "+now.getFullYear()+" 之間。"); return false;}
+const dt=new Date(y,m-1,d);
+if(dt.getFullYear()!==y||dt.getMonth()!==m-1||dt.getDate()!==d){
+showError(y+" 年 "+m+" 月沒有 "+d+" 日，請檢查日期是否正確。"); return false;
+}
+if(dt>now){ showError("出生日期不能在未來，請再檢查一次。"); return false;}
+
+const lifeDigits=[...digitsOf(String(y)),...digitsOf(pad2(m)),...digitsOf(pad2(d))];
+const life=reduceChain(sum(lifeDigits)).value;
+const p26=personalYear(2026,m,d), p27=personalYear(2027,m,d);
+state={y,m,d,life,n2026:p26.value,n2027:p27.value};
+
+$("birthLabel").textContent="出生日期："+y+" 年 "+m+" 月 "+d+" 日";
+$("lifeNum").textContent=life;
+$("lifeFormula").innerHTML=formulaText(lifeDigits);
+$("num2026").textContent=p26.value;
+$("num2027").textContent=p27.value;
+$("name2026").textContent=DATA[p26.value].title;
+$("name2027").textContent=DATA[p27.value].title;
+$("formula2026").innerHTML=formulaText(p26.digits);
+$("formula2027").innerHTML=formulaText(p27.digits);
+$("tabName2026").textContent="流年 "+p26.value+"・"+DATA[p26.value].title;
+$("tabName2027").textContent="流年 "+p27.value+"・"+DATA[p27.value].title;
+
+// 九年循環
+const dots=$("cycleDots"); dots.innerHTML="";
+for(let n=1;n<=9;n++){
+const cell=document.createElement("div");
+cell.className="dot-cell"+(n===p26.value?" y2026":"")+(n===p27.value?" y2027":"");
+const lab=(n===p26.value&&n===p27.value)?"2026・2027":n===p26.value?"2026":n===p27.value?"2027":"";
+cell.innerHTML='<div class="d">'+n+'</div><div class="lab">'+lab+'</div>';
+dots.appendChild(cell);
+}
+
+$("result").classList.add("show");
+renderDetail(activeYear);
+if(scroll) $("result").scrollIntoView({behavior:"smooth",block:"start"});
+return true;
+}
+
+function sectionHTML(no,title,items){
+const rows=items.map(([t,body])=>{
+const warn=t.startsWith("核心隱憂")?" warn":"";
+return '<div class="item'+warn+'"><span class="bullet"></span><p><strong>'+t+'：</strong>'+body+'</p></div>';
+}).join("");
+return '<div class="section"><div class="section-head"><span class="no">'+no+'</span><h4>'+title+'</h4></div>'+rows+'</div>';
+}
+
+function renderDetail(year){
+if(!state) return;
+activeYear=year;
+const n=year===2026?state.n2026:state.n2027;
+const d=DATA[n];
+$("tab2026").classList.toggle("active",year===2026);
+$("tab2027").classList.toggle("active",year===2027);
+$("card2026").classList.toggle("active",year===2026);
+$("card2027").classList.toggle("active",year===2027);
+const actionBoxes=d.actions.map(([t,body],i)=>
+'<div class="action-box '+(i===0?"up":"down")+'"><div class="at">'+t+'</div><p>'+body+'</p></div>').join("");
+$("detail").innerHTML=
+'<div class="detail-hero"><div class="ghost">'+n+'</div>'+
+'<div class="kicker">'+year+' 流年 '+n+'</div>'+
+'<h3>'+d.title+'</h3>'+
+'<p class="intro">'+d.intro+'</p></div>'+
+'<div class="detail-body">'+
+sectionHTML(1,"事業運勢",d.career)+
+sectionHTML(2,"財運走勢",d.money)+
+'<div class="section"><div class="section-head"><span class="no">3</span><h4>操作重點</h4></div>'+
+'<div class="actions-grid">'+actionBoxes+'</div></div>'+
+'</div>';
+}
+
+function summaryText(){
+if(!state) return "";
+return "\n"+
+"我的生命靈數是 "+state.life+"\n"+
+"2026 流年 "+state.n2026+"："+DATA[state.n2026].title+"\n"+
+"2027 流年 "+state.n2027+"："+DATA[state.n2027].title+"\n"+
+"你也來算算看，2027 你要 TO BE：";
+}
+let toastTimer=null;
+function toast(msg){
+const t=$("toast"); t.textContent=msg; t.classList.add("show");
+clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove("show"),2600);
+}
+
+// 輸入體驗：只留數字、填滿自動跳下一格
+[["inYear","inMonth",4],["inMonth","inDay",2],["inDay",null,2]].forEach(([id,next,max])=>{
+const el=$(id);
+el.addEventListener("input",()=>{
+el.value=el.value.replace(/\D/g,"").slice(0,max);
+clearError();
+if(next&&el.value.length===max) $(next).focus();
+// 三格都填好就即時計算（不捲動）
+if(/^\d{4}$/.test($("inYear").value)&&$("inMonth").value&&$("inDay").value) calculate(false);
+});
+el.addEventListener("keydown",e=>{ if(e.key==="Enter") calculate(true);});
+});
+$("calcBtn").addEventListener("click",()=>calculate(true));
+$("tab2026").addEventListener("click",()=>renderDetail(2026));
+$("tab2027").addEventListener("click",()=>renderDetail(2027));
+$("card2026").addEventListener("click",()=>{ renderDetail(2026); $("detail").scrollIntoView({behavior:"smooth"});});
+$("card2027").addEventListener("click",()=>{ renderDetail(2027); $("detail").scrollIntoView({behavior:"smooth"});});
+
+$("copyBtn").addEventListener("click",async()=>{
+const text=summaryText();
+try{ await navigator.clipboard.writeText(text); toast("結果摘要已複製，貼給朋友就可以分享");}
+catch(e){ toast("複製失敗，請長按選取文字手動複製");}
+});
+</script>
+</body>
+</html>
