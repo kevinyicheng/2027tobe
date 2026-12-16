@@ -3,7 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="color-scheme" content="light">
 <title>生命靈數・流年計算機｜TO BE 2027</title>
 <meta name="description" content="輸入西元出生年月日，自動計算生命靈數、2026 流年與 2027 流年，並查看對應的事業、財運與操作重點。">
 <meta property="og:title" content="生命靈數・流年計算機｜TO BE 2027">
@@ -30,7 +29,6 @@ radial-gradient(900px 500px at 110% -10%, rgba(201,162,77,.20), transparent 60%)
 radial-gradient(700px 500px at -20% 20%, rgba(0,154,154,.12), transparent 60%),
 linear-gradient(180deg,#f9f3e6 0%, var(--cream) 40%, #f3ead6 100%);
 min-height:100vh;
-padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
 }
 .frame{position:fixed; inset:10px; border:1.5px solid rgba(201,162,77,.55); border-radius:18px; pointer-events:none; z-index:5}
 .frame::after{content:""; position:absolute; inset:5px; border:1px solid rgba(201,162,77,.28); border-radius:14px}
@@ -93,10 +91,10 @@ transition:transform.12s, box-shadow.12s;
 .result-head{margin:38px 2px 0; display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
 .result-head h2{font-family:"Noto Serif TC",serif; color:var(--navy); font-size:27px; margin:0; letter-spacing:.06em}
 .result-head span{color:var(--muted); font-size:14px}
-.num-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:18px}
+.num-grid{display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; margin-top:18px}
 .num-card{
 background:var(--paper); border:1.5px solid var(--line); border-radius:var(--radius);
-padding:22px 14px 18px; text-align:center; min-width:0; position:relative; box-shadow:0 10px 26px rgba(20,53,94,.08);
+padding:22px 14px 18px; text-align:center; position:relative; box-shadow:0 10px 26px rgba(20,53,94,.08);
 }
 button.num-card{font:inherit; cursor:pointer; transition:transform.12s, border-color.12s, box-shadow.12s; width:100%}
 button.num-card:hover{transform:translateY(-2px)}
@@ -181,7 +179,7 @@ font-family:"Noto Serif TC",serif; font-weight:900; font-size:16px; color:#fff; 
 .action-box.down .at{color:#a34a24}
 .action-box p{margin:0}
 /* share */
-.share-row{display:grid; grid-template-columns:1fr; gap:10px; margin-top:22px}
+.share-row{display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-top:22px}
 .share-btn{font:inherit; cursor:pointer; border:1.5px solid var(--navy); background:transparent; color:var(--navy);
 font-weight:900; font-size:14.5px; letter-spacing:.08em; padding:14px 6px; border-radius:14px; transition:all.15s}
 .share-btn:hover{background:var(--navy); color:#fff}
@@ -190,8 +188,8 @@ background:var(--navy2); color:#fff; font-weight:700; font-size:14.5px; padding:
 box-shadow:0 16px 36px rgba(14,42,76,.4); opacity:0; pointer-events:none; transition:all.25s; max-width:90vw; text-align:center}
 .toast.show{opacity:1; transform:translate(-50%,0)}
 footer{margin-top:44px; text-align:center; color:var(--muted); font-size:12.5px; line-height:1.9; padding:0 8px}
-footer .fin{font-family:"Noto Serif TC",serif; color:var(--navy); font-size:15px; letter-spacing:.3em; font-weight:700; margin-bottom:8px}
-footer .fin b{color:var(--gold2)}
+footer.fin{font-family:"Noto Serif TC",serif; color:var(--navy); font-size:15px; letter-spacing:.3em; font-weight:700; margin-bottom:8px}
+footer.fin b{color:var(--gold2)}
 @media (max-width:640px){
 .wrap{padding:24px 16px 60px}
 .frame{inset:6px}
@@ -205,20 +203,86 @@ footer .fin b{color:var(--gold2)}
 .detail-hero{padding:28px 20px 22px}
 .detail-body{padding:4px 20px 24px}
 .actions-grid{grid-template-columns:1fr}
-.share-row{grid-template-columns:1fr; gap:8px}
+.share-row{grid-template-columns:1fr 1fr 1fr; gap:8px}
 .share-btn{font-size:13px; padding:13px 2px}
 .dot-cell .d{font-size:15px}
 .field input{font-size:22px; padding:12px 4px}
-.date-row{flex-wrap:nowrap; gap:6px}
-.field{flex:1 1 62px; min-width:0}
-.field.year{flex:1.55 1 96px}
-.sep{font-size:20px; padding-bottom:14px}
 }
 @media print{
 .frame,.calc-btn,.share-row,.tabs,.privacy{display:none!important}
 body{background:#fff}
 .card,.detail,.cycle,.num-card{box-shadow:none}
 }
+
+  /* ---------- 手機尺寸校正：寬度剛好貼合螢幕、不橫向捲動 ---------- */
+  html,body{width:100%; max-width:100%; overflow-x:clip}
+  .wrap{width:100%}
+  .field{min-width:0}
+  .field input{min-width:0}
+  .num-grid,.tabs,.share-row,.actions-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .actions-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .num-card,.tab,.share-btn,.action-box{min-width:0}
+  @media (max-width:640px){
+    .wrap{padding:20px 14px 56px}
+    .frame{inset:5px; border-radius:14px}
+    header{padding-top:10px}
+    .brand{font-size:12px; letter-spacing:.2em}
+    .capsule{font-size:12px; padding:7px 12px; white-space:nowrap}
+    h1{font-size:clamp(34px,10.5vw,44px); margin-top:26px; letter-spacing:.03em}
+    .tobe{font-size:19px; letter-spacing:.2em}
+    .subtitle{font-size:14.5px; line-height:1.75; margin-top:12px}
+    .colon-mark{font-size:150px; top:64px; right:-14px}
+    .card{margin-top:22px; padding:20px 16px; border-radius:18px}
+    .card h2{font-size:17px}
+    .card .hint{font-size:13px; margin-bottom:16px}
+    .date-row{display:grid; grid-template-columns:minmax(0,1.55fr) auto minmax(0,1fr) auto minmax(0,1fr); gap:7px; flex-wrap:nowrap}
+    .field,.field.year{flex:none; min-width:0}
+    .field label{letter-spacing:.18em; font-size:11px; margin-bottom:6px; white-space:nowrap}
+    .field input{font-size:20px; padding:12px 2px; letter-spacing:.06em; border-radius:12px}
+    .sep{font-size:19px; padding-bottom:13px}
+    .calc-btn{font-size:16px; padding:15px 6px; margin-top:18px}
+    .result-head{margin-top:30px}
+    .result-head h2{font-size:23px}
+    .num-grid{gap:8px; margin-top:14px}
+    .num-card{padding:16px 6px 12px; border-radius:15px}
+    .num-card .tag{font-size:10px; letter-spacing:.12em; text-indent:.12em; white-space:nowrap}
+    .num-card .big{font-size:48px}
+    .num-card .name{font-size:12px; min-height:38px; line-height:1.45}
+    .num-card .formula{font-size:10.5px; line-height:1.65; margin-top:8px; padding-top:8px}
+    .num-card .tap{font-size:10.5px}
+    .cycle{padding:16px 12px 12px; margin-top:12px; border-radius:16px}
+    .cycle p{font-size:12.5px}
+    .dots{gap:3px}
+    .dot-cell{min-width:0}
+    .dot-cell .d{font-size:14px; width:100%; max-width:40px}
+    .dot-cell .lab{font-size:9.5px}
+    .tabs{gap:8px; margin-top:20px}
+    .tab{font-size:14.5px; padding:12px 4px; border-radius:12px}
+    .tab small{font-size:11px; line-height:1.45}
+    .detail{border-radius:18px; margin-top:12px}
+    .detail-hero{padding:24px 18px 20px}
+    .detail-hero .ghost{font-size:130px; top:-24px; right:0}
+    .detail-hero h3{font-size:25px}
+    .detail-hero .intro{font-size:14.5px; line-height:1.85}
+    .detail-body{padding:2px 18px 22px}
+    .section{margin-top:22px}
+    .item{font-size:14.5px; line-height:1.85; padding:11px 0}
+    .actions-grid{grid-template-columns:minmax(0,1fr); gap:10px}
+    .action-box{font-size:14.5px; padding:15px 15px 12px}
+    .share-row{gap:7px; margin-top:16px}
+    .share-btn{font-size:12.5px; padding:12px 2px; border-radius:12px; letter-spacing:.02em; white-space:nowrap}
+    footer{margin-top:34px; font-size:12px}
+  }
+  @media (max-width:380px){
+    .wrap{padding-left:11px; padding-right:11px}
+    h1{font-size:33px}
+    .tobe{font-size:17px; letter-spacing:.14em}
+    .num-card .big{font-size:42px}
+    .num-card .name{font-size:11.5px}
+    .field input{font-size:18px}
+    .share-btn{font-size:11.5px}
+  }
 </style>
 </head>
 <body>
@@ -303,6 +367,8 @@ body{background:#fff}
 
 <div class="share-row">
 <button class="share-btn" id="copyBtn" type="button">複製結果摘要</button>
+<button class="share-btn" id="shareBtn" type="button">分享給朋友</button>
+<button class="share-btn" id="printBtn" type="button">列印 / 存 PDF</button>
 </div>
 </section>
 
@@ -581,10 +647,20 @@ $("card2026").addEventListener("click",()=>{ renderDetail(2026); $("detail").scr
 $("card2027").addEventListener("click",()=>{ renderDetail(2027); $("detail").scrollIntoView({behavior:"smooth"});});
 
 $("copyBtn").addEventListener("click",async()=>{
-const text=summaryText();
+const text=summaryText()+"\n"+location.href;
 try{ await navigator.clipboard.writeText(text); toast("結果摘要已複製，貼給朋友就可以分享");}
 catch(e){ toast("複製失敗，請長按選取文字手動複製");}
 });
+$("shareBtn").addEventListener("click",async()=>{
+const data={title:"生命靈數・流年計算機｜TO BE 2027",text:summaryText(),url:location.href};
+if(navigator.share){
+try{ await navigator.share(data);}catch(e){ /* 使用者取消，不處理 */}
+}else{
+try{ await navigator.clipboard.writeText(data.text+"\n"+data.url); toast("已複製分享文字與連結");}
+catch(e){ toast("請複製網址列連結分享給朋友");}
+}
+});
+$("printBtn").addEventListener("click",()=>window.print());
 </script>
 </body>
 </html>
