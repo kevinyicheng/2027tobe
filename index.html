@@ -14,8 +14,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
---navy:#16294d; --navy2:#101f3a; --teal:#009a9a; --gold:#b8912f; --gold2:#96762a;
---cream:#faf6ec; --paper:#fffdf7; --sand:#efe4cd; --ink:#22304a; --muted:#6b7280;
+--navy:#14355e; --navy2:#0e2a4c; --teal:#009a9a; --gold:#c9a24d; --gold2:#a9822f;
+--cream:#f7f1e3; --paper:#fffdf7; --sand:#efe4cd; --ink:#22304a; --muted:#6b7280;
 --brick:#b4552d; --line:#e3d7bd; --radius:20px;
 --shadow:0 18px 45px rgba(20,53,94,.14);
 }
@@ -285,63 +285,6 @@ body{background:#fff}
     .field input{font-size:18px}
     .share-btn{font-size:11.5px}
   }
-
-  /* ---------- 個人盤版式（參照個人生命靈數空間） ---------- */
-  .eyebrow{letter-spacing:.34em;font-size:12px;font-weight:900;color:var(--gold2);margin-top:38px;text-align:center}
-  .synth{font-family:"Noto Serif TC",serif;text-align:center;color:var(--navy);font-size:clamp(19px,4.6vw,26px);line-height:1.75;font-weight:700;margin:12px auto 4px;max-width:680px}
-  .synth b{color:var(--gold2)}
-  .hero-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px;align-items:stretch}
-  .hero-card{font:inherit;cursor:pointer;background:var(--paper);border:1.5px solid var(--line);border-radius:var(--radius);padding:24px 10px 18px;text-align:center;box-shadow:0 10px 26px rgba(22,41,77,.08);transition:transform .12s;width:100%}
-  .hero-card:hover{transform:translateY(-2px)}
-  .hero-card.featured{background:#f1e7cf;border-color:var(--gold);box-shadow:0 16px 34px rgba(184,145,47,.22)}
-  .hero-card .tag{font-size:12px;font-weight:900;letter-spacing:.3em;text-indent:.3em;color:var(--gold2)}
-  .hero-card .big{font-family:"Noto Serif TC",serif;font-size:clamp(34px,8vw,58px);line-height:1.15;font-weight:900;color:var(--navy);white-space:nowrap;margin:6px 0 4px}
-  .hero-card .sub{font-weight:900;color:var(--ink);font-size:14.5px;line-height:1.5}
-  .hero-card .badge{display:inline-block;margin-top:9px;background:var(--navy);color:#f3d98b;font-size:11.5px;font-weight:900;letter-spacing:.14em;padding:4px 11px;border-radius:999px}
-  .hero-card .badge.karmic{background:#8a4a2b;color:#ffe3cf}
-  .capsules{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
-  .capsules span{border:1px solid var(--line);background:rgba(255,253,247,.8);border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:700;color:var(--navy)}
-  .capsules b{color:var(--gold2)}
-  .pos-list{margin-top:22px;display:grid;gap:12px}
-  details.pos-card{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 22px rgba(22,41,77,.07);overflow:hidden}
-  details.pos-card summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;padding:18px 20px}
-  details.pos-card summary::-webkit-details-marker{display:none}
-  .pos-num{font-family:"Noto Serif TC",serif;font-size:clamp(28px,6vw,40px);font-weight:900;color:var(--navy);min-width:104px;white-space:nowrap}
-  .pos-meta{min-width:0}
-  .pos-meta .t{font-weight:900;color:var(--navy);font-size:17px}
-  .pos-meta .t small{color:var(--muted);font-weight:700;font-size:12px;letter-spacing:.04em;margin-left:6px}
-  .pos-meta .d{color:#4c5a72;font-size:13.5px;margin-top:3px;line-height:1.6}
-  .pos-arrow{margin-left:auto;color:var(--gold2);font-weight:900;flex:none}
-  details.pos-card[open ] .pos-arrow{transform:rotate(180deg)}
-  .pos-body{padding:2px 20px 20px 140px;line-height:1.9;font-size:15px}
-  .pos-body h5{margin:14px 0 6px;color:var(--gold2);letter-spacing:.24em;font-size:12.5px}
-  .pos-body ol{margin:0;padding-left:22px}
-  .pos-body p{margin:0}
-  .expert-note{background:#f1e7cf;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:14px;font-size:14px}
-  .grid9{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;max-width:300px;margin:16px auto 6px}
-  .grid9 .cell{aspect-ratio:1;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
-  .grid9 .cell.has{border:1.5px solid var(--gold);background:#f1e7cf}
-  .grid9 .cell.miss{border:1.5px dashed #d8c9a3;background:transparent}
-  .grid9 .n{font-family:"Noto Serif TC",serif;font-size:34px;font-weight:900;color:var(--navy);line-height:1}
-  .grid9 .cell.miss .n{color:#c9b98d}
-  .grid9 .c{font-size:11px;font-weight:900;letter-spacing:.14em;color:var(--gold2)}
-  .grid9 .cell.miss .c{color:#b7a67e}
-  .grid-summary{text-align:center;color:#4c5a72;font-size:14px;line-height:1.9;margin-top:12px}
-  .grid-summary b{color:var(--navy)}
-  .year-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
-  .num-card .big.chain{font-size:clamp(38px,8vw,60px);white-space:nowrap}
-  @media (max-width:640px){
-    .hero-grid{gap:8px}
-    .hero-card{padding:18px 5px 14px;border-radius:16px}
-    .hero-card .tag{font-size:10.5px;letter-spacing:.16em;text-indent:.16em}
-    .hero-card .sub{font-size:12.5px}
-    .hero-card .badge{font-size:10.5px;padding:3px 8px}
-    .capsules span{font-size:11.5px;padding:6px 10px}
-    details.pos-card summary{gap:10px;padding:15px 14px}
-    .pos-num{min-width:82px}
-    .pos-body{padding:2px 16px 16px}
-    .year-grid{gap:9px}
-  }
 </style>
 </head>
 <body>
@@ -356,7 +299,7 @@ body{background:#fff}
 </div>
 <h1>生命靈數<span class="gold">・</span><br>流年計算機</h1>
 <div class="tobe">今年，我要 <b>TO BE</b> <span class="yr">:</span></div>
-<p class="subtitle">輸入你的西元出生年月日，一次算出生命靈數、生日數、態度數、九宮格與 2026／2027 流年，雙位數組成一併呈現，並查看對應年份的完整命盤。</p>
+<p class="subtitle">輸入你的西元出生年月日，一次算出生命靈數、2026 流年與 2027 流年，並查看對應年份的事業運勢、財運走勢與操作重點。</p>
 </header>
 
 <section class="card" aria-label="輸入出生年月日">
@@ -384,28 +327,27 @@ body{background:#fff}
 </section>
 
 <section id="result" aria-live="polite">
-<div class="eyebrow" id="birthLabel"></div>
-<p class="synth" id="synth"></p>
-<div class="hero-grid" id="heroGrid"></div>
-<div class="capsules">
-<span>生命靈數是<b>目的地</b></span><span>生日數是<b>工具</b></span><span>態度數是<b>姿勢</b></span><span>流年是<b>天氣</b></span><span>九宮格是<b>配備表</b></span>
-</div>
-<div class="pos-list" id="posList"></div>
 <div class="result-head">
-<h2>你的流年</h2>
-<span>點卡片看該年命盤</span>
+<h2>你的數字</h2>
+<span id="birthLabel"></span>
 </div>
-<div class="year-grid">
+<div class="num-grid">
+<div class="num-card life">
+<div class="tag">生命靈數</div>
+<div class="big" id="lifeNum">–</div>
+<div class="name">陪你一輩子的<br>核心數字</div>
+<div class="formula" id="lifeFormula"></div>
+</div>
 <button class="num-card" id="card2026" type="button" aria-label="查看 2026 流年命盤">
 <div class="tag">2026 流年</div>
-<div class="big chain" id="num2026">–</div>
+<div class="big" id="num2026">–</div>
 <div class="name" id="name2026"></div>
 <div class="formula" id="formula2026"></div>
 <div class="tap">點我看命盤 ↓</div>
 </button>
 <button class="num-card" id="card2027" type="button" aria-label="查看 2027 流年命盤">
 <div class="tag">2027 流年</div>
-<div class="big chain" id="num2027">–</div>
+<div class="big" id="num2027">–</div>
 <div class="name" id="name2027"></div>
 <div class="formula" id="formula2027"></div>
 <div class="tap">點我看命盤 ↓</div>
@@ -659,29 +601,9 @@ let s=digits.join("+")+" = <b>"+chain[0]+"</b>";
 for(let i=1;i<chain.length;i++) s+=" → <b>"+chain[i]+"</b>";
 return s;
 }
-
-const KEYWORD={1:"開創・獨立",2:"合作・感受",3:"表達・擴散",4:"建造・秩序",5:"自由・變動",6:"責任・照顧",7:"內省・專業",8:"掌控・豐收",9:"總結・慈悲"};
-const MASTER={11:"大師數・直覺者",22:"大師數・大師建築者",33:"大師數・教師／療癒者"};
-const KARMIC={13:"業力數・課題：工作",14:"業力數・課題：自由",16:"業力數・課題：自我",19:"業力數・課題：權力"};
-function chainOf(total){
-  const chain=[total]; let v=total;
-  while(v>9){ v=sum(digitsOf(String(v))); chain.push(v); }
-  return chain;
-}
-function displayOf(chain){ return chain.join("/"); }
-function specialOf(chain,isYear){
-  for(const v of chain){
-    if(MASTER[v]) return {label:isYear?("帶大師數色彩・"+v):MASTER[v],karmic:false};
-    if(KARMIC[v]) return {label:KARMIC[v],karmic:true};
-  }
-  return null;
-}
-function badgeHTML(sp){
-  return sp?'<div><span class="badge'+(sp.karmic?" karmic":"")+'">'+sp.label+'</span></div>':"";
-}
 function personalYear(year,m,d){
 const digits=[...digitsOf(String(year)),...digitsOf(pad2(m)),...digitsOf(pad2(d))];
-const chain=chainOf(sum(digits)); return {value:chain[chain.length-1], chain, display:displayOf(chain), digits};
+return {value:reduceChain(sum(digits)).value, digits};
 }
 
 function showError(msg){
@@ -690,118 +612,51 @@ const e=$("error"); e.textContent=msg; e.classList.add("show");
 function clearError(){ $("error").classList.remove("show");}
 
 function calculate(scroll=true){
-  clearError();
-  const yRaw=$("inYear").value.trim(), mRaw=$("inMonth").value.trim(), dRaw=$("inDay").value.trim();
-  if(!/^\d{4}$/.test(yRaw)||!/^\d{1,2}$/.test(mRaw)||!/^\d{1,2}$/.test(dRaw)){
-    showError("請完整填寫西元年（4 位數）、月、日，例如 1990 / 05 / 20。"); return false;
-  }
-  const y=+yRaw, m=+mRaw, d=+dRaw;
-  const now=new Date();
-  if(y<1900||y>now.getFullYear()){ showError("西元年請填 1900 到 "+now.getFullYear()+" 之間。"); return false; }
-  const dt=new Date(y,m-1,d);
-  if(dt.getFullYear()!==y||dt.getMonth()!==m-1||dt.getDate()!==d){
-    showError(y+" 年 "+m+" 月沒有 "+d+" 日，請檢查日期是否正確。"); return false;
-  }
-  if(dt>now){ showError("出生日期不能在未來，請再檢查一次。"); return false; }
+clearError();
+const yRaw=$("inYear").value.trim(), mRaw=$("inMonth").value.trim(), dRaw=$("inDay").value.trim();
+if(!/^\d{4}$/.test(yRaw)||!/^\d{1,2}$/.test(mRaw)||!/^\d{1,2}$/.test(dRaw)){
+showError("請完整填寫西元年（4 位數）、月、日，例如 1990 / 05 / 20。"); return false;
+}
+const y=+yRaw, m=+mRaw, d=+dRaw;
+const now=new Date();
+if(y<1900||y>now.getFullYear()){ showError("西元年請填 1900 到 "+now.getFullYear()+" 之間。"); return false;}
+const dt=new Date(y,m-1,d);
+if(dt.getFullYear()!==y||dt.getMonth()!==m-1||dt.getDate()!==d){
+showError(y+" 年 "+m+" 月沒有 "+d+" 日，請檢查日期是否正確。"); return false;
+}
+if(dt>now){ showError("出生日期不能在未來，請再檢查一次。"); return false;}
 
-  const lifeDigits=[...digitsOf(String(y)),...digitsOf(pad2(m)),...digitsOf(pad2(d))];
-  const lifeChain=chainOf(sum(lifeDigits));
-  const birthChain=chainOf(d);
-  const attDigits=[...digitsOf(pad2(m)),...digitsOf(pad2(d))];
-  const attChain=chainOf(sum(attDigits));
-  const p26=personalYear(2026,m,d), p27=personalYear(2027,m,d);
-  const counts={}; for(let n=1;n<=9;n++) counts[n]=0;
-  lifeDigits.forEach(n=>{ if(n>=1) counts[n]++; });
-  const missing=[1,2,3,4,5,6,7,8,9].filter(n=>counts[n]===0);
-  const repeated=[1,2,3,4,5,6,7,8,9].filter(n=>counts[n]>=2);
-  const positions=[
-    {id:"pos-life",tag:"生命靈數",en:"Life Path Number",meta:"目的地 · 權重第 1",chain:lifeChain,
-     steps:["把出生年月日 "+y+" / "+pad2(m)+" / "+pad2(d)+" 的每一位數字全部加總："+lifeDigits.join("＋")+"＝"+lifeChain[0],
-            lifeChain.length>1?("雙位數再相加："+lifeChain.join(" → ")+"，寫成 "+displayOf(lifeChain)):"總和已是個位數，直接就是主數"],
-     meaning:"一生的主軸與課題——你這輩子要成為什麼樣的人。主數 "+lifeChain[lifeChain.length-1]+" 是「"+KEYWORD[lifeChain[lifeChain.length-1]]+"」"+(lifeChain.length>1?"，組成數 "+lifeChain[0]+" 說明你走這條路的方式與路徑":"")+"。權重最重，先看它定調。"},
-    {id:"pos-birth",tag:"生日數",en:"Birthday Number",meta:"工具 · 權重第 2",chain:birthChain,
-     steps:["只看出生「日」："+d+" 日",
-            birthChain.length>1?("雙位數相加："+birthChain.join(" → ")+"，寫成 "+displayOf(birthChain)):"個位數日，生日數就是 "+d],
-     meaning:"天生才能與做事風格，出生就帶著的裝備。主數 "+birthChain[birthChain.length-1]+" 是「"+KEYWORD[birthChain[birthChain.length-1]]+"」型的工具；工具用不用得好，要看生命靈數這個目的地對不對。"},
-    {id:"pos-att",tag:"態度數",en:"Attitude Number",meta:"姿勢 · 權重第 3",chain:attChain,
-     steps:["只用出生月＋日，不用年份："+pad2(m)+" 月 "+pad2(d)+" 日",
-            "各位數字加總："+attDigits.join("＋")+"＝"+attChain[0]+(attChain.length>1?(" → "+attChain.slice(1).join(" → ")+"，寫成 "+displayOf(attChain)):"")],
-     meaning:"面對世界的姿勢——第一印象、應對方式、你習慣先怎麼反應。主數 "+attChain[attChain.length-1]+" 是「"+KEYWORD[attChain[attChain.length-1]]+"」的姿勢。"}
-  ];
-  state={y,m,d,life:lifeChain[lifeChain.length-1],lifeDisplay:displayOf(lifeChain),
-    birthDisplay:displayOf(birthChain),attDisplay:displayOf(attChain),
-    counts,missing,repeated,
-    n2026:p26.value,n2027:p27.value,d2026:p26.display,d2027:p27.display};
+const lifeDigits=[...digitsOf(String(y)),...digitsOf(pad2(m)),...digitsOf(pad2(d))];
+const life=reduceChain(sum(lifeDigits)).value;
+const p26=personalYear(2026,m,d), p27=personalYear(2027,m,d);
+state={y,m,d,life,n2026:p26.value,n2027:p27.value};
 
-  $("birthLabel").textContent=y+" · "+pad2(m)+" · "+pad2(d)+" — 個人盤";
-  $("synth").innerHTML="目的地是<b>"+KEYWORD[state.life].split("・")[0]+"</b>（"+state.lifeDisplay+"），工具是<b>"+KEYWORD[birthChain[birthChain.length-1]].split("・")[0]+"</b>（"+state.birthDisplay+"），姿勢是<b>"+KEYWORD[attChain[attChain.length-1]].split("・")[0]+"</b>（"+state.attDisplay+"）。";
+$("birthLabel").textContent="出生日期："+y+" 年 "+m+" 月 "+d+" 日";
+$("lifeNum").textContent=life;
+$("lifeFormula").innerHTML=formulaText(lifeDigits);
+$("num2026").textContent=p26.value;
+$("num2027").textContent=p27.value;
+$("name2026").textContent=DATA[p26.value].title;
+$("name2027").textContent=DATA[p27.value].title;
+$("formula2026").innerHTML=formulaText(p26.digits);
+$("formula2027").innerHTML=formulaText(p27.digits);
+$("tabName2026").textContent="流年 "+p26.value+"・"+DATA[p26.value].title;
+$("tabName2027").textContent="流年 "+p27.value+"・"+DATA[p27.value].title;
 
-  $("heroGrid").innerHTML=positions.map((pos,i)=>{
-    const sp=specialOf(pos.chain,false);
-    return '<button class="hero-card'+(i===0?" featured":"")+'" type="button" data-target="'+pos.id+'">'+
-      '<div class="tag">'+pos.tag+'</div>'+
-      '<div class="big">'+displayOf(pos.chain)+'</div>'+
-      '<div class="sub">'+KEYWORD[pos.chain[pos.chain.length-1]]+'</div>'+
-      badgeHTML(sp)+'</button>';
-  }).join("");
-  document.querySelectorAll(".hero-card").forEach(card=>{
-    card.addEventListener("click",()=>{
-      const el=$(card.dataset.target);
-      if(el){ el.open=true; el.scrollIntoView({behavior:"smooth",block:"start"}); }
-    });
-  });
+// 九年循環
+const dots=$("cycleDots"); dots.innerHTML="";
+for(let n=1;n<=9;n++){
+const cell=document.createElement("div");
+cell.className="dot-cell"+(n===p26.value?" y2026":"")+(n===p27.value?" y2027":"");
+const lab=(n===p26.value&&n===p27.value)?"2026・2027":n===p26.value?"2026":n===p27.value?"2027":"";
+cell.innerHTML='<div class="d">'+n+'</div><div class="lab">'+lab+'</div>';
+dots.appendChild(cell);
+}
 
-  const gridCells=[1,2,3,4,5,6,7,8,9].map(n=>{
-    const c=counts[n];
-    return '<div class="cell '+(c?"has":"miss")+'"><div class="n">'+n+'</div><div class="c">'+(c?("出現 "+c+" 次"):"缺數")+'</div></div>';
-  }).join("");
-  const gridDesc="九宮格分布："+[1,2,3,4,5,6,7,8,9].map(n=>n+" 出現 "+counts[n]+" 次").join("、");
-  $("posList").innerHTML=positions.map(pos=>{
-    const sp=specialOf(pos.chain,false);
-    return '<details class="pos-card" id="'+pos.id+'"><summary>'+
-      '<span class="pos-num">'+displayOf(pos.chain)+'</span>'+
-      '<span class="pos-meta"><span class="t">'+pos.tag+'<small>'+pos.en+'</small></span>'+
-      '<span class="d">'+pos.meta+(sp?" · "+sp.label:"")+'</span></span>'+
-      '<span class="pos-arrow">▾</span></summary>'+
-      '<div class="pos-body"><h5>算法</h5><ol>'+pos.steps.map(st=>"<li>"+st+"</li>").join("")+'</ol>'+
-      '<h5>代表意義</h5><p>'+pos.meaning+'</p>'+
-      (sp?'<div class="expert-note"><b>'+sp.label+'</b>：出現在化簡前的雙位數，兩層都要看——主數定調，組成數調味。'+(sp.karmic?"業力數是系統約定的課題標記，講的是反覆遇到的考驗，不是懲罰。":"大師數不是比較高級，是電壓更高：潛力大，失控的代價也大。")+'</div>':"")+
-      '</div></details>';
-  }).join("")+
-  '<details class="pos-card" id="pos-grid" open><summary>'+
-    '<span class="pos-num">九宮格</span>'+
-    '<span class="pos-meta"><span class="t">九宮格<small>Birth Chart Grid</small></span>'+
-    '<span class="d">配備表 · 權重第 5'+(missing.length?(" · 缺數 "+missing.join("、")):" · 無缺數")+'</span></span>'+
-    '<span class="pos-arrow">▾</span></summary>'+
-    '<div class="pos-body"><h5>算法</h5><p>把生日 '+y+pad2(m)+pad2(d)+' 裡 1–9 每個數字出現的次數填進格子，0 不計，化簡出的主數不補入。</p>'+
-    '<div class="grid9" role="img" aria-label="'+gridDesc+'">'+gridCells+'</div>'+
-    '<p class="grid-summary">重複數（出現 2 次以上）：<b>'+(repeated.length?repeated.map(n=>n+"×"+counts[n]).join("、"):"無")+'</b><br>'+
-    '缺數（沒出現）：<b>'+(missing.length?missing.join("、"):"無")+'</b></p>'+
-    '<h5>代表意義</h5><p>你的配備分布：重複的數字是天生放大、習慣靠它做事的強項；缺數不是缺陷，是這輩子要後天補課、用制度或夥伴補齊的領域。</p>'+
-    '</div></details>';
-
-  $("num2026").textContent=p26.display;
-  $("num2027").textContent=p27.display;
-  $("name2026").textContent=DATA[p26.value].title;
-  $("name2027").textContent=DATA[p27.value].title;
-  $("formula2026").innerHTML=formulaText(p26.digits);
-  $("formula2027").innerHTML=formulaText(p27.digits);
-  $("tabName2026").textContent="流年 "+p26.display+"・"+DATA[p26.value].title;
-  $("tabName2027").textContent="流年 "+p27.display+"・"+DATA[p27.value].title;
-
-  const dots=$("cycleDots"); dots.innerHTML="";
-  for(let n=1;n<=9;n++){
-    const cell=document.createElement("div");
-    cell.className="dot-cell"+(n===p26.value?" y2026":"")+(n===p27.value?" y2027":"");
-    const lab=(n===p26.value&&n===p27.value)?"2026・2027":n===p26.value?"2026":n===p27.value?"2027":"";
-    cell.innerHTML='<div class="d">'+n+'</div><div class="lab">'+lab+'</div>';
-    dots.appendChild(cell);
-  }
-
-  $("result").classList.add("show");
-  renderDetail(activeYear);
-  if(scroll) $("result").scrollIntoView({behavior:"smooth",block:"start"});
-  return true;
+$("result").classList.add("show");
+renderDetail(activeYear);
+if(scroll) $("result").scrollIntoView({behavior:"smooth",block:"start"});
+return true;
 }
 
 function sectionHTML(no,title,items){
@@ -816,7 +671,6 @@ function renderDetail(year){
 if(!state) return;
 activeYear=year;
 const n=year===2026?state.n2026:state.n2027;
-  const disp=year===2026?state.d2026:state.d2027;
 const d=DATA[n];
 $("tab2026").classList.toggle("active",year===2026);
 $("tab2027").classList.toggle("active",year===2027);
@@ -826,7 +680,7 @@ const actionBoxes=d.actions.map(([t,body],i)=>
 '<div class="action-box '+(i===0?"up":"down")+'"><div class="at">'+t+'</div><p>'+body+'</p></div>').join("");
 $("detail").innerHTML=
 '<div class="detail-hero"><div class="ghost">'+n+'</div>'+
-'<div class="kicker">'+year+' 流年 '+disp+'</div>'+
+'<div class="kicker">'+year+' 流年 '+n+'</div>'+
 '<h3>'+d.title+'</h3>'+
 '<p class="intro">'+d.intro+'</p></div>'+
 '<div class="detail-body">'+
@@ -840,13 +694,12 @@ sectionHTML(4,"家庭與人際關係",EXTRA[n].family)+
 }
 
 function summaryText(){
-  if(!state) return "";
-  return "【生命靈數・流年計算機】\n"+
-    "生命靈數 "+state.lifeDisplay+"｜生日數 "+state.birthDisplay+"｜態度數 "+state.attDisplay+"\n"+
-    "九宮格缺數："+(state.missing.length?state.missing.join("、"):"無")+"；重複數："+(state.repeated.length?state.repeated.map(n=>n+"×"+state.counts[n]).join("、"):"無")+"\n"+
-    "2026 流年 "+state.d2026+"："+DATA[state.n2026].title+"\n"+
-    "2027 流年 "+state.d2027+"："+DATA[state.n2027].title+"\n"+
-    "你也來算算看，2027 你要 TO BE：";
+if(!state) return "";
+return "\n"+
+"我的生命靈數是 "+state.life+"\n"+
+"2026 流年 "+state.n2026+"："+DATA[state.n2026].title+"\n"+
+"2027 流年 "+state.n2027+"："+DATA[state.n2027].title+"\n"+
+"你也來算算看，2027 你要 TO BE：";
 }
 let toastTimer=null;
 function toast(msg){
